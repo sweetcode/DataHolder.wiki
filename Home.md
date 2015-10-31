@@ -7,6 +7,51 @@ The main idea is to provide a lib that allows you to design better data APIs. Th
 ```java
 public class Player {
 
+    private String name;
+    private double health;
+    private List<Player> friends = new ArrayList<Player>();
+
+    public Player(String name, double health) {
+        this.name = name;
+        this.health = health;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public double getHealth() {
+        return this.health;
+    }
+
+    public void setHealth(double health) {
+        this.health = health;
+    }
+
+
+    public List<Player> getFriends() {
+        return this.friends;
+    }
+
+}
+```
+
+**Example with DataHolder**
+```java
+public class Player extends DataHolder {
+
+
+    public Player(String name, double health) {
+
+        this.store(new StringProperty<>("name", name));
+        this.store(new DoubleProperty<>("health", health));
+        this.store(new ListProperty<>("friends", new ArrayList<Player>()));
+
+    }
 
 
 }
