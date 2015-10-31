@@ -56,3 +56,5 @@ public class Player extends DataHolder {
 
 }
 ```
+
+The main advantage is that developers don't have to worry about deprecated methods.
